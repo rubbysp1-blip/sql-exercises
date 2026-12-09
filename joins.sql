@@ -25,3 +25,21 @@ JOIN suppliers
 JOIN categories
     ON products.CategoryID = categories.CategoryID
 ORDER BY ProductName;
+
+-- 5. List the order id, ship name, ship address, and shipping company name of every
+-- order that shipped to Germany.
+SELECT OrderID, ShipName, ShipAddress, shippers.CompanyName AS company_name
+FROM orders
+JOIN shippers
+    ON orders.ShipVia = shippers.ShipperID
+WHERE orders.ShipCountry LIKE 'Germany';
+
+-- 6. List the order id, order date, ship name, ship address of all orders that ordered
+-- "Sasquatch Ale
+SELECT orders.OrderID, OrderDate, ShipName, ShipAddress
+FROM orders
+JOIN `order details`
+    ON orders.OrderID = `order details`.OrderID
+JOIN products
+    ON products.ProductID = `order details`.ProductID
+WHERE products.ProductName LIKE 'Sasquatch Ale';
