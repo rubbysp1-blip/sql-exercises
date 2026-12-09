@@ -26,6 +26,16 @@ JOIN categories
     ON products.CategoryID = categories.CategoryID
 ORDER BY ProductName;
 
+-- 4. What is the product name(s) and categories of the most expensive products?
+-- HINT: Find the max price in a subquery and then use that in your more complex
+-- query that joins products with categories.
+SELECT ProductName, categories.CategoryName AS category_name
+FROM products
+JOIN categories
+    ON products.CategoryID = categories.CategoryID
+WHERE products.UnitPrice IN (SELECT MAX(products.UnitPrice)
+                            FROM products);
+
 -- 5. List the order id, ship name, ship address, and shipping company name of every
 -- order that shipped to Germany.
 SELECT OrderID, ShipName, ShipAddress, shippers.CompanyName AS company_name
